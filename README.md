@@ -2,112 +2,121 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Languages: English & Arabic](https://img.shields.io/badge/Languages-English%20%7C%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-blue.svg)](#)
-[![Zero Hidden Scripts](https://img.shields.io/badge/Security-Pure%20Markdown%20%7C%20Zero%20Hidden%20Code-brightgreen.svg)](#security--trust-guarantees)
+[![Pure Markdown](https://img.shields.io/badge/Security-Pure%20Markdown-brightgreen.svg)](#security-and-trust)
 
-A transparent, safety-hardened **Active Learning & Blocker Recovery Skill** for **Muse AI** agents, built for **English and Arabic** workflows.
+An active-learning and blocker-recovery skill for **Muse AI** agents, written for English and Arabic workflows.
 
-Instead of giving up, lowering quality standards, or looping endlessly when a task hits a wall, this skill gives Muse a disciplined recovery protocol: **diagnose the blocker -> check verified local memory -> search safely (with automatic secret redaction) -> ask explicit user approval -> verify the result -> save proven solutions for reuse.**
+When a task hits a wall, the agent should not give up, lower its quality, or retry endlessly. This skill gives it a fixed recovery protocol instead.
 
-> **Attribution:** Inspired by the original Chinese workflow [`shuo4476-ship-it/muse-active-learning`](https://github.com/shuo4476-ship-it/muse-active-learning), redesigned from the ground up in English with native English/Arabic support, loop circuit breakers, supply-chain vetting, and strict human-in-the-loop safety controls.
+> Inspired by [`shuo4476-ship-it/muse-active-learning`](https://github.com/shuo4476-ship-it/muse-active-learning). This version is redesigned in English, with Arabic support, loop circuit breakers, supply-chain vetting, and human-in-the-loop controls.
 
----
+## How It Works
 
-## Why Use This Skill?
-
-| Feature | What It Solves |
-| :--- | :--- |
-| **Bilingual EN / AR Support** | Triggers naturally in both English and Arabic and responds in the user's active language while keeping technical logs clean. |
-| **2-Cycle Circuit Breaker** | Stops infinite retry loops and token burn after at most 2 search-and-retry cycles, reporting exact blockers clearly. |
-| **Automatic Secret & PII Redaction** | Strips API keys, tokens, passwords, local paths, and internal repo names before any external search. |
-| **Human-in-the-Loop Approval Gates** | Requires explicit confirmation before running external tools, installing dependencies, incurring costs, or editing global configs. |
-| **Verified Method Memory** | Logs only solutions the user has tested and confirmed satisfactory—never unverified guesses. |
-| **Safe Skill Graduation** | Suggests promoting proven methods (`Usage >= 5` and `Improvements >= 2`) into standalone skills only with user approval and a diff preview. |
-
----
-
-## Security & Trust Guarantees
-
-This repository contains **readable Markdown templates and instructions only**:
-- **No executable scripts, binaries, or hidden hooks.**
-- **No telemetry, tracking, or external data collection.**
-- **No silent modification** of your global `AGENTS.md` or system files without showing the exact change first.
-
----
-
-## Quick Installation (60 Seconds)
-
-### Option A: One-Line Agent Install (Recommended)
-Paste this prompt directly into your **Muse AI** chat:
+1. **Classify the blocker.** Is it a general question, a login/authorization issue, or a technical fault?
+2. **Check local memory.** Reuse a verified solution from `memory/methods.md` if one exists.
+3. **Search safely, up to 2 cycles.** Remove secrets and personal data first. Check the source's licence, permissions and risk.
+4. **Ask for approval, then execute.** Verify the result against the scope you confirmed.
+5. **Save the verified method.** Only methods you have tested and accepted are stored.
 
 ```text
-Please install this skill: [https://github.com/Yasirhm13/muse-active-learning-en](https://github.com/Yasirhm13/muse-active-learning-en) and add AGENTS.snippet.md rules to global AGENTS.md
-Option B: Manual Installation
-Step 1: Copy the Skill Files
-Place SKILL.md and templates/method.md into your Muse skills directory:
+Task blocked / wrong output / about to say "I can't"
+        ↓
+ Classify the blocker
+        ↓
+ Check memory/methods.md
+        ↓
+ Safe external lookup (max 2 cycles)
+        ↓
+ Ask approval, execute, verify
+        ↓
+ Save verified method
+```
 
-Plaintext
-~/.muse/skills/muse-active-learning/
-├── SKILL.md
-└── templates/
-    └── method.md
-Step 2: Initialize Your Local Memory File
-Create memory/methods.md in your Muse workspace by copying the header from templates/method.md.
+## Features
 
-Step 3: Enable Fallback Routing
-Copy the contents of AGENTS.snippet.md and append it to your global Muse AGENTS.md file.
+| Feature | What it solves |
+| :--- | :--- |
+| Bilingual EN/AR | Triggers in both languages and replies in the user's language. Technical logs stay clean. |
+| 2-cycle circuit breaker | Stops endless retries and wasted tokens, then reports the exact blocker. |
+| Secret and PII redaction | Strips API keys, tokens, passwords, local paths and internal repo names before any external search. |
+| Approval gates | Asks before running external tools, installing dependencies, incurring costs, or editing global configs. |
+| Verified method memory | Logs only solutions you have confirmed. Unverified guesses are never saved. |
+| Safe skill graduation | After `Usage >= 5` and `Improvements >= 2`, suggests promoting a method to a standalone skill. It needs your approval and a diff preview. |
 
-How It Works (At a Glance)
-Plaintext
-Task Blocked / Mismatched Output / About to Say "I Can't"
-                       │
-                       ▼
-         [1] Classify the Blocker
-         (General Q? User Login/Auth? Technical?)
-                       │
-                       ▼
-         [2] Check memory/methods.md
-         (Reuse verified solution if available)
-                       │
-                       ▼
-         [3] Safe External Lookup (Max 2 Cycles)
-         (Strip secrets/PII -> Vet license, permissions & risk)
-                       │
-                       ▼
-         [4] Ask User Confirmation & Execute
-         (Verify output against confirmed scope)
-                       │
-                       ▼
-         [5] Save Verified Method to Memory
-نظرة عامة باللغة العربية (Arabic Overview)
-مهارة التعلم النشط لوكلاء Muse AI (النسخة الإنجليزية والعربية)
+## Security and Trust
 
-تُعدّ هذه المهارة بروتوكولاً عملياً وآمناً لمساعدة وكيل Muse AI على تجاوز العقبات التقنية أو تعثّر المهام بدلاً من التوقف أو تقليل جودة المخرجات أو الدخول في حلقات تكرار غير منتهية.
+This repository contains readable Markdown only:
+- No executable scripts, binaries or hidden hooks.
+- No telemetry, tracking or external data collection.
+- No silent edits to your global `AGENTS.md` or system files. The exact change is shown first.
 
-أبرز المزايا:
-دعم ثنائي اللغة (العربية والإنجليزية): تستجيب المهارة بلغة المستخدم وتطلب الموافقة بوضوح قبل تنفيذ أي خطوة جديدة.
+Please read `SKILL.md` and `AGENTS.snippet.md` before installing. Agent skills work by instructions, so review them as you would code.
 
-حماية الخصوصية والبيانات الحساسة: إزالة مفاتيح API، وكلمات المرور، والمسارات المحلية، والبيانات الشخصية تلقائياً قبل إجراء أي بحث خارجي.
+## Installation
 
-منع التكرار اللانهائي (Circuit Breaker): تحديد محاولات البحث وإعادة المحاولة بحد أقصى دورتين فقط لكل مشكلة.
+### Option A: One-line install
 
-رقابة بشرية كاملة (Human-in-the-Loop): عدم تثبيت أي حزم أو تنفيذ أوامر خارجية أو تعديل ملفات الإعدادات العامة إلا بعد موافقتك الصريحة.
+Paste this into your Muse AI chat:
 
-شفافية كاملة: المستودع يحتوي على ملفات Markdown نصية واضحة فقط، بدون أي سكربتات مخفية أو برمجيات خبيثة.
+```text
+Please install this skill: [https://github.com/Yasirhm13/muse-active-learning-en](https://github.com/Yasirhm13/muse-active-learning-en) and add the AGENTS.snippet.md rules to global AGENTS.md
+```
 
-طريقة التثبيت السريعة:
-الخيار الأول: التثبيت السريع عبر أمر واحد في وكيل Muse AI (الأسرع)
-انسخ الأمر التالي وألصقه مباشرة في محادثة Muse AI:
+### Option B: Manual install (recommended if you want full control)
 
-Plaintext
-Please install this skill: [https://github.com/Yasirhm13/muse-active-learning-en](https://github.com/Yasirhm13/muse-active-learning-en) and add AGENTS.snippet.md rules to global AGENTS.md
-الخيار الثاني: التثبيت اليدوي
-انسخ ملف SKILL.md ومجلد templates/method.md إلى مجلد مهارات Muse لديك (~/.muse/skills/muse-active-learning/).
+1. Copy the skill files:
 
-أنشئ ملف الذاكرة المحلي memory/methods.md بالاعتماد على القالب الموجود في templates/method.md.
+   ```text
+   ~/.muse/skills/muse-active-learning/
+   ├── SKILL.md
+   └── templates/
+       └── method.md
+   ```
 
-أضف محتوى ملف AGENTS.snippet.md إلى ملف AGENTS.md العام الخاص بـ Muse.
+2. Create `memory/methods.md` in your Muse workspace, using the header from `templates/method.md`.
+3. Append the contents of `AGENTS.snippet.md` to your global Muse `AGENTS.md`.
 
-Contributing & License
-Contributions, translations, and safety improvements are welcome via Pull Requests.
+## Contributing and License
 
-Released under the MIT License.
+Pull requests are welcome for translations, safety improvements and fixes.
+
+Released under the [MIT License](LICENSE).
+
+---
+
+# نظرة عامة بالعربية
+
+**مهارة التعلّم النشط لوكلاء Muse AI (النسخة الإنجليزية والعربية)** هي بروتوكول عملي وآمن يساعد الوكيل على تجاوز العقبات بدلاً من التوقف أو خفض جودة المخرجات أو تكرار المحاولات بلا نهاية.
+
+## كيف تعمل
+
+1. **تصنيف العقبة:** سؤال عام، أو تسجيل دخول/صلاحيات، أو مشكلة تقنية.
+2. **مراجعة الذاكرة المحلية:** إعادة استخدام حل موثّق من `memory/methods.md` إن وُجد.
+3. **بحث آمن بحدّ أقصى دورتين:** إزالة الأسرار والبيانات الشخصية أولاً، ثم فحص الترخيص والصلاحيات والمخاطر.
+4. **طلب الموافقة ثم التنفيذ:** والتحقق من النتيجة وفق النطاق الذي وافقت عليه.
+5. **حفظ الطريقة الموثّقة:** تُحفظ فقط الحلول التي جرّبتها وأكّدت صلاحيتها.
+
+## أبرز المزايا
+
+- **دعم ثنائي اللغة:** تستجيب بلغة المستخدم وتبقي السجلات التقنية نظيفة.
+- **منع التكرار اللانهائي:** حدّ أقصى دورتان من البحث وإعادة المحاولة لكل مشكلة.
+- **حماية البيانات الحساسة:** إزالة مفاتيح API وكلمات المرور والمسارات المحلية والبيانات الشخصية قبل أي بحث خارجي.
+- **رقابة بشرية:** لا تثبيت حزم ولا أوامر خارجية ولا تعديل لملفات الإعدادات العامة دون موافقتك الصريحة.
+- **شفافية كاملة:** المستودع يحتوي على ملفات Markdown نصية فقط، بلا سكربتات مخفية.
+
+## التثبيت
+
+**الخيار الأول: أمر واحد.** الصق الأمر التالي في محادثة Muse AI:
+
+```text
+Please install this skill: [https://github.com/Yasirhm13/muse-active-learning-en](https://github.com/Yasirhm13/muse-active-learning-en) and add the AGENTS.snippet.md rules to global AGENTS.md
+```
+
+**الخيار الثاني: يدوياً.**
+1. انسخ `SKILL.md` ومجلد `templates/method.md` إلى `~/.muse/skills/muse-active-learning/`.
+2. أنشئ `memory/methods.md` اعتماداً على القالب في `templates/method.md`.
+3. أضف محتوى `AGENTS.snippet.md` إلى ملف `AGENTS.md` العام.
+
+## المساهمة والترخيص
+
+المساهمات مرحّب بها عبر Pull Requests (ترجمات، تحسينات أمان، تصحيحات). المشروع مرخّص بموجب [رخصة MIT](LICENSE).
