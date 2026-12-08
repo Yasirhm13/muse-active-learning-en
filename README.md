@@ -36,27 +36,28 @@ This repository contains **readable Markdown templates and instructions only**:
 
 ## Quick Installation (60 Seconds)
 
-### Step 1: Copy the Skill Files
-Place `SKILL.md` and `templates/method.md` into your Muse skills directory:
+### Option A: One-Line Agent Install (Recommended)
+Paste this prompt directly into your **Muse AI** chat:
 
 ```text
+Please install this skill: [https://github.com/Yasirhm13/muse-active-learning-en](https://github.com/Yasirhm13/muse-active-learning-en) and add AGENTS.snippet.md rules to global AGENTS.md
+Option B: Manual Installation
+Step 1: Copy the Skill Files
+Place SKILL.md and templates/method.md into your Muse skills directory:
+
+Plaintext
 ~/.muse/skills/muse-active-learning/
 ├── SKILL.md
 └── templates/
     └── method.md
-```
+Step 2: Initialize Your Local Memory File
+Create memory/methods.md in your Muse workspace by copying the header from templates/method.md.
 
-### Step 2: Initialize Your Local Memory File
-Create `memory/methods.md` in your Muse workspace by copying the header from `templates/method.md`.
+Step 3: Enable Fallback Routing
+Copy the contents of AGENTS.snippet.md and append it to your global Muse AGENTS.md file.
 
-### Step 3: Enable Fallback Routing
-Copy the contents of [`AGENTS.snippet.md`](AGENTS.snippet.md) and append it to your global Muse `AGENTS.md` file.
-
----
-
-## How It Works (At a Glance)
-
-```text
+How It Works (At a Glance)
+Plaintext
 Task Blocked / Mismatched Output / About to Say "I Can't"
                        │
                        ▼
@@ -77,31 +78,36 @@ Task Blocked / Mismatched Output / About to Say "I Can't"
                        │
                        ▼
          [5] Save Verified Method to Memory
-```
+نظرة عامة باللغة العربية (Arabic Overview)
+مهارة التعلم النشط لوكلاء Muse AI (النسخة الإنجليزية والعربية)
 
----
+تُعدّ هذه المهارة بروتوكولاً عملياً وآمناً لمساعدة وكيل Muse AI على تجاوز العقبات التقنية أو تعثّر المهام بدلاً من التوقف أو تقليل جودة المخرجات أو الدخول في حلقات تكرار غير منتهية.
 
-## نظرة عامة باللغة العربية (Arabic Overview)
+أبرز المزايا:
+دعم ثنائي اللغة (العربية والإنجليزية): تستجيب المهارة بلغة المستخدم وتطلب الموافقة بوضوح قبل تنفيذ أي خطوة جديدة.
 
-**مهارة التعلم النشط لوكلاء Muse AI (النسخة الإنجليزية والعربية)**
+حماية الخصوصية والبيانات الحساسة: إزالة مفاتيح API، وكلمات المرور، والمسارات المحلية، والبيانات الشخصية تلقائياً قبل إجراء أي بحث خارجي.
 
-تُعدّ هذه المهارة بروتوكولاً عملياً وآمناً لمساعدة وكيل **Muse AI** على تجاوز العقبات التقنية أو تعثّر المهام بدلاً من التوقف أو تقليل جودة المخرجات أو الدخول في حلقات تكرار غير منتهية.
+منع التكرار اللانهائي (Circuit Breaker): تحديد محاولات البحث وإعادة المحاولة بحد أقصى دورتين فقط لكل مشكلة.
 
-### أبرز المزايا:
-- **دعم ثنائي اللغة (العربية والإنجليزية):** تستجيب المهارة بلغة المستخدم وتطلب الموافقة بوضوح قبل تنفيذ أي خطوة جديدة.
-- **حماية الخصوصية والبيانات الحساسة:** إزالة مفاتيح API، وكلمات المرور، والمسارات المحلية، والبيانات الشخصية تلقائياً قبل إجراء أي بحث خارجي.
-- **منع التكرار اللانهائي (Circuit Breaker):** تحديد محاولات البحث وإعادة المحاولة بحد أقصى **دورتين فقط** لكل مشكلة.
-- **رقابة بشرية كاملة (Human-in-the-Loop):** عدم تثبيت أي حزم أو تنفيذ أوامر خارجية أو تعديل ملفات الإعدادات العامة إلا بعد موافقتك الصريحة.
-- **شفافية كاملة:** المستودع يحتوي على ملفات Markdown نصية واضحة فقط، بدون أي سكربتات مخفية أو برمجيات خبيثة.
+رقابة بشرية كاملة (Human-in-the-Loop): عدم تثبيت أي حزم أو تنفيذ أوامر خارجية أو تعديل ملفات الإعدادات العامة إلا بعد موافقتك الصريحة.
 
-### طريقة التثبيت السريعة:
-1. انسخ ملف `SKILL.md` ومجلد `templates/method.md` إلى مجلد مهارات Muse لديك (`~/.muse/skills/muse-active-learning/`).
-2. أنشئ ملف الذاكرة المحلي `memory/methods.md` بالاعتماد على القالب الموجود في `templates/method.md`.
-3. أضف محتوى ملف `AGENTS.snippet.md` إلى ملف `AGENTS.md` العام الخاص بـ Muse.
+شفافية كاملة: المستودع يحتوي على ملفات Markdown نصية واضحة فقط، بدون أي سكربتات مخفية أو برمجيات خبيثة.
 
----
+طريقة التثبيت السريعة:
+الخيار الأول: التثبيت السريع عبر أمر واحد في وكيل Muse AI (الأسرع)
+انسخ الأمر التالي وألصقه مباشرة في محادثة Muse AI:
 
-## Contributing & License
+Plaintext
+Please install this skill: [https://github.com/Yasirhm13/muse-active-learning-en](https://github.com/Yasirhm13/muse-active-learning-en) and add AGENTS.snippet.md rules to global AGENTS.md
+الخيار الثاني: التثبيت اليدوي
+انسخ ملف SKILL.md ومجلد templates/method.md إلى مجلد مهارات Muse لديك (~/.muse/skills/muse-active-learning/).
 
-Contributions, translations, and safety improvements are welcome via Pull Requests.  
-Released under the [MIT License](LICENSE).
+أنشئ ملف الذاكرة المحلي memory/methods.md بالاعتماد على القالب الموجود في templates/method.md.
+
+أضف محتوى ملف AGENTS.snippet.md إلى ملف AGENTS.md العام الخاص بـ Muse.
+
+Contributing & License
+Contributions, translations, and safety improvements are welcome via Pull Requests.
+
+Released under the MIT License.
